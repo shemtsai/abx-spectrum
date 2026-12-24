@@ -6,11 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <title>Antibacterial Spectrum of Activity</title>
 <style>
+@font-face{font-family:"LF";src:url(libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--A:#23885a;--Ab:#dcf3e7;--V:#b07800;--Vb:#fcefc7;--R:#c0747c;--Rb:#f9e6e8;--N:#9aa3af;--Nb:#f2f4f7;
---ink:#18212d;--mut:#667085;--line:#e4e7ec;--bg:#f8f9fb;--acc:#0f5e8a;--accb:#e6f1f8}
+--ink:#18212d;--mut:#667085;--line:#e4e7ec;--bg:#f8f9fb;--acc:#0b6e79;--accb:#e3f3f3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+body{margin:0;font:13px/1.45 LF,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
 header{padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hrow+.hrow{margin-top:8px}
 h1{font-size:17px;margin:0;font-weight:650;letter-spacing:-.01em}
@@ -184,7 +185,7 @@ aside.empty{display:none}
 </head>
 <body>
 <header>
- <div class="hrow"><h1>Antibacterial Spectrum of Activity</h1><span class="sp"></span><button class="hb" id="theme" title="Theme: auto / light / dark" aria-label="Toggle theme">🌓</button><button class="link" id="more"><span class="dk">ⓘ About · Sources · Export</span><span class="mb">ⓘ About</span></button></div>
+ <div class="hrow"><a class="link" href="https://asp-resources.vercel.app/">← ASP Resources</a><h1>Antibacterial Spectrum of Activity</h1><span class="sp"></span><button class="hb" id="theme" title="Theme: auto / light / dark" aria-label="Toggle theme">🌓</button><button class="link" id="more"><span class="dk">ⓘ About · Sources · Export</span><span class="mb">ⓘ About</span></button></div>
  <div class="hrow">
  <div class="seg" id="mode"><button data-m="common" class="on">Common</button><button data-m="all">All</button></div>
  <input type="search" id="q" placeholder="Search organism or drug…"><button class="fbtn" id="ftog" aria-expanded="false">Filters<span id="fcount"></span></button>
@@ -279,7 +280,7 @@ function evBlock(o,i){const e=O[o].ev[i],k=e[0],c=e.slice(1).split('/'),a=A[i],l
  return `<div class="evb ${l[0]}"><b>US label check</b>${t}${a.lab&&k!=='p'?'<br>'+labA(a):''}</div>`}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let TH='auto';try{TH=localStorage.getItem('spec-theme')||'auto'}catch(e){}
+let TH='light';try{TH=localStorage.getItem('spec-theme')||'light'}catch(e){}
 function applyTh(){if(TH==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=TH;$('theme').textContent=TH==='dark'?'🌙':TH==='light'?'☀️':'🌓';$('theme').title='Theme: '+TH+' (click to change)'}
 $('theme').onclick=()=>{TH=TH==='auto'?'dark':TH==='dark'?'light':'auto';try{localStorage.setItem('spec-theme',TH)}catch(e){}applyTh()};applyTh();
 const sw=v=>`<span class="sw s${v}">${LV[v].s}</span>`;
