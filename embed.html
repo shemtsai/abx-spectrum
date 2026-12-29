@@ -221,7 +221,7 @@ header{padding:4px 2px 10px}main{padding:12px 2px 8px}.foot{padding:0 2px 6px}
  <div class="gridbox" id="gwrap"></div>
  <aside id="panel"></aside>
 </main>
-<div class="foot">Expected activity against typical isolates. Local susceptibility data, site of infection, dosing and patient factors determine therapy.</div>
+<div class="foot">Expected activity against typical isolates. Local susceptibility data, site of infection, dosing and patient factors determine therapy. A ✓ means expected activity, not preferred therapy.</div>
 
 <dialog id="dlg"><div class="dlg">
  <div class="dhead"><div class="t"><h2>About this table</h2><button class="close" id="dlgx" title="Close (Esc)">✕</button></div>
@@ -243,13 +243,13 @@ header{padding:4px 2px 10px}main{padding:12px 2px 8px}.foot{padding:0 2px 6px}
  <div><b>Click a legend item:</b> show only that rating. Click it again to show all.</div>
  <div><b>Common / All:</b> the grid opens on 20 common organisms × 26 common drugs.</div>
  <div><b>Blue dot:</b> the cell has a note. Esc clears the selected cell.</div>
- <div><b>★ before a drug name:</b> FDA-approved 2023–2026. Pick “★ Recent FDA approvals” in the drug-class filter to see only these.</div>
+ <div><b>Newer drugs:</b> pick “Recent FDA approvals” in the drug-class filter to see those approved 2023–2026.</div>
 </div>
 </div>
   <div class="pane" id="p-method"><h3>Scope</h3>
 <dl class="facts">
  <dt>Organisms</dt><dd>52 bacteria relevant to hospital stewardship, including resistance-phenotype rows (ESBL, KPC, MBL, OXA-48-like, DTR <i>P. aeruginosa</i>, CRAB) that apply across species.</dd>
- <dt>Drugs</dt><dd>63 systemic antibacterials approved in the US, including every new antibacterial approved 2023–2026 (★): sulbactam-durlobactam, cefepime-enmetazobactam, ceftobiprole, pivmecillinam, sulopenem-probenecid, aztreonam-avibactam, gepotidacin, IV fosfomycin, zoliflodacin, cefepime-zidebactam and tebipenem HBr. Confirm current US availability of plazomicin, lefamulin and zoliflodacin.</dd>
+ <dt>Drugs</dt><dd>63 systemic antibacterials approved in the US, including every new antibacterial approved 2023–2026: sulbactam-durlobactam, cefepime-enmetazobactam, ceftobiprole, pivmecillinam, sulopenem-probenecid, aztreonam-avibactam, gepotidacin, IV fosfomycin, zoliflodacin, cefepime-zidebactam and tebipenem HBr. Confirm current US availability of plazomicin, lefamulin and zoliflodacin.</dd>
  <dt>Not covered</dt><dd>Mycobacteria, <i>C. difficile</i> (treated with oral agents), fungi, topical or ophthalmic agents, and investigational drugs (e.g., cefepime-taniborbactam, which has not been approved).</dd>
  <dt>Newest drugs</dt><dd>Ratings for drugs approved 2024–2026 rely on FDA labels and in vitro surveillance; clinical data outside the labeled indication are limited, so “no data” is used where evidence is thin.</dd>
 </dl>
@@ -312,7 +312,7 @@ function applyTh(){if(TH==='auto')delete document.documentElement.dataset.theme;
 $('theme').onclick=()=>{TH=TH==='auto'?'dark':TH==='dark'?'light':'auto';try{localStorage.setItem('spec-theme',TH)}catch(e){}applyTh()};applyTh();
 const sw=v=>`<span class="sw s${v}">${LV[v].s}</span>`;
 [...new Set(O.map(o=>o.g))].forEach(g=>$('fg').add(new Option(g,g)));
-[...new Set(A.map(a=>a.c))].forEach(c=>$('fc').add(new Option(c,c)));$('fc').add(new Option('★ Recent FDA approvals (2023–2026)','__new'),1);
+[...new Set(A.map(a=>a.c))].forEach(c=>$('fc').add(new Option(c,c)));$('fc').add(new Option('Recent FDA approvals (2023–2026)','__new'),1);
 
 const LS={A:'Active',V:'Variable',N:'No data',R:'Inactive'};
 $('legend').innerHTML=ORDER.map(v=>`<span class="lg" data-v="${v}" title="Click to show only this rating; click again to show all">${sw(v)}<span class="lt-f">${LV[v].t}</span><span class="lt-s">${LS[v]}</span></span>`).join('');
@@ -338,7 +338,7 @@ function render(){const{oi,ai}=view();
  {let k=0;while(k<ai.length){const c=A[ai[k]].c;let n=0;while(k+n<ai.length&&A[ai[k+n]].c===c)n++;const lab=n===1?(TINY[c]||c.slice(0,3)):(c.length*6.3>n*28-10?(SHORT[c]||c):c);h+=`<th colspan="${n}" title="${esc(c)}">${esc(lab)}</th>`;k+=n}}
  h+='</tr><tr class="an">';
  let prev=null;ai.forEach(i=>{const a=A[i],cs=a.c!==prev;prev=a.c;
-  h+=`<th class="ah${cs?' cstart':''}${st.ags.includes(i)?' sel':''}" data-a="${i}" title="${esc(a.n)} — ${esc(a.c)} · ${a.r}${a.yr?' · FDA '+a.yr:''}"><span>${a.yr?'<b style="color:#c98a00">★</b> ':''}${esc(a.n)}</span></th>`});
+  h+=`<th class="ah${cs?' cstart':''}${st.ags.includes(i)?' sel':''}" data-a="${i}" title="${esc(a.n)} — ${esc(a.c)} · ${a.r}${a.yr?' · FDA '+a.yr:''}"><span>${a.yr?'':''}${esc(a.n)}</span></th>`});
  h+='</tr></thead><tbody>';let g=null;
  oi.forEach(o=>{const r=O[o];if(r.g!==g){g=r.g;h+=`<tr class="grp"><td class="gl"><span class="glt">${esc(g)}</span></td><td colspan="${ai.length}"></td></tr>`}
   h+=`<tr><td class="o${st.orgs.includes(o)?' sel':''}" data-o="${o}" title="${esc(r.note||'Click to select')}"><span class="ck"></span>${esc(MOB.matches?r.s:r.n)}</td>`;
@@ -364,7 +364,7 @@ function panel(){let h='';
   evBlock(o,i)+(O[o].note?`<div class="note"><b>About this organism:</b> ${esc(O[o].note)}</div>`:'')+(a.note?`<details class="note"><summary style="cursor:pointer"><b>About ${esc(a.n)}</b>${a.yr?' · FDA '+a.yr:''}</summary>${esc(a.note)}${srcs(a)}</details>`:'')+'</section>'}
  if(st.orgs.length===1){const o=st.orgs[0],r=O[o];
   h+=`<section><h2>${esc(r.n)}<a class="link x" data-clr="orgs">✕</a></h2><div class="muted small">${esc(r.g)} · tap another organism to see drugs covering both</div>`+(r.note?`<div class="note">${esc(r.note)}</div>`:'')+
-  ['A','V'].map(v=>{const l=A.map((a,i)=>i).filter(i=>r.v[i]===v);return `<div class="grp-h">${sw(v)} ${LV[v].t} (${l.length})</div><div class="list">`+l.map(i=>`<div class="row"><span class="nm">${A[i].yr?'★ ':''}${esc(A[i].n)} <span class="muted small">${A[i].r}</span></span>${noteAt[r.n+'|'+A[i].k]?`<a class="link" data-cell="${o}|${i}" title="Show note">ⓘ</a>`:''}</div>`).join('')+'</div>'}).join('')+
+  ['A','V'].map(v=>{const l=A.map((a,i)=>i).filter(i=>r.v[i]===v);return `<div class="grp-h">${sw(v)} ${LV[v].t} (${l.length})</div><div class="list">`+l.map(i=>`<div class="row"><span class="nm">${A[i].yr?'':''}${esc(A[i].n)} <span class="muted small">${A[i].r}</span></span>${noteAt[r.n+'|'+A[i].k]?`<a class="link" data-cell="${o}|${i}" title="Show note">ⓘ</a>`:''}</div>`).join('')+'</div>'}).join('')+
   `<div class="muted small" style="margin-top:8px">${A.filter((a,i)=>r.v[i]==='N').length} no data / not used · ${A.filter((a,i)=>r.v[i]==='R').length} inactive</div></section>`}
  else if(st.orgs.length){const ok=st.incV?['A','V']:['A'];
   const rows=A.map((a,i)=>({a,i,vs:st.orgs.map(o=>O[o].v[i])})).filter(x=>x.vs.every(v=>ok.includes(v))).map(x=>({...x,s:x.vs.filter(v=>v==='A').length})).sort((p,q)=>q.s-p.s||p.i-q.i);
@@ -374,7 +374,7 @@ function panel(){let h='';
   <div class="muted small">${rows.length} drug${rows.length===1?'':'s'}${st.mode==='common'?' (all drugs, not just common)':''}</div><div class="list">`+
   rows.map(x=>`<div class="row"><span class="nm">${esc(x.a.n)} <span class="muted small">${x.a.r}</span></span>${x.vs.map(v=>sw(v)).join('')}</div>`).join('')+'</div></section>'}
  if(st.ags.length===1){const i=st.ags[0],a=A[i];
-  h+=`<section><h2>${esc(a.n)}${a.yr?` <span class="pill" style="cursor:default">★ FDA ${a.yr}</span>`:''}<a class="link x" data-clr="ags">✕</a></h2><div class="muted small">${esc(a.c)} · ${a.r} · click another drug header to compare</div>`+(a.note?`<div class="note">${esc(a.note)}${srcs(a)}</div>`:'')+(a.lab?`<div class="evb eI"><b>US label</b>${labA(a)}<br><span class="muted small">${a.lab.n} US prescribing label${a.lab.n>1?'s':''} checked; ${O.filter(o=>'IM'.includes(o.ev[i][0])).length} organisms in this table are named in them.</span></div>`:`<div class="evb"><b>US label</b>No label text found in openFDA/DailyMed.</div>`)+
+  h+=`<section><h2>${esc(a.n)}${a.yr?` <span class="pill" style="cursor:default">FDA ${a.yr}</span>`:''}<a class="link x" data-clr="ags">✕</a></h2><div class="muted small">${esc(a.c)} · ${a.r} · click another drug header to compare</div>`+(a.note?`<div class="note">${esc(a.note)}${srcs(a)}</div>`:'')+(a.lab?`<div class="evb eI"><b>US label</b>${labA(a)}<br><span class="muted small">${a.lab.n} US prescribing label${a.lab.n>1?'s':''} checked; ${O.filter(o=>'IM'.includes(o.ev[i][0])).length} organisms in this table are named in them.</span></div>`:`<div class="evb"><b>US label</b>No label text found in openFDA/DailyMed.</div>`)+
   ['A','V'].map(v=>{const l=O.filter(o=>o.v[i]===v);return `<div class="grp-h">${sw(v)} ${LV[v].t} (${l.length})</div>`+l.map(o=>`<div class="small">${esc(o.n)}</div>`).join('')}).join('')+'</section>'}
  else if(st.ags.length>1){const{oi}=view();const rows=oi.filter(o=>new Set(st.ags.map(i=>O[o].v[i])).size>1);
   h+=`<section><h2>Compare ${st.ags.length} drugs<a class="link x" data-clr="ags">Clear</a></h2><div class="muted small">Organisms in view where they differ (${rows.length})</div>
@@ -413,7 +413,7 @@ function buildPrint(){const full=!!PV,{oi,ai}=PV||view(),pages=[];
   return `<div class="pp"><div class="pt"><b>Antibacterial Spectrum of Activity</b><span>${ORDER.map(v=>sw(v)+' '+LV[v].t).join(' &nbsp; ')}</span></div>
 <table style="width:${190+w*pg.length}px"><colgroup><col style="width:190px">${pg.map(()=>`<col style="width:${w}px">`).join('')}</colgroup><thead><tr><th></th>${h}</tr><tr><th class="po">Organism</th>${pg.map((i,x)=>`<th class="pa${cs[x]}"><span>${esc(A[i].n)}</span></th>`).join('')}</tr></thead><tbody>${oi.map(o=>{const r=O[o];let t='';if(r.g!==g){g=r.g;t=`<tr class="pg"><td colspan="${pg.length+1}">${esc(g)}</td></tr>`}
   return t+`<tr><td class="po">${esc(r.n)}</td>${pg.map((i,x)=>{const v=r.v[i],dim=!full&&((st.only&&st.only!==v)||(st.lab&&!'IM'.includes(r.ev[i][0])));return `<td class="s${v}${cs[x]}${dim?' pd':''}">${LV[v].s}</td>`}).join('')}</tr>`}).join('')}</tbody></table>
-<div class="pf">Expected activity against typical isolates. Local susceptibility data, site of infection, dosing and patient factors determine therapy.${np>1?' · Page '+(pi+1)+' of '+np:''}</div></div>`}).join('')}
+<div class="pf">Expected activity against typical isolates. Local susceptibility data, site of infection, dosing and patient factors determine therapy. A ✓ means expected activity, not preferred therapy.${np>1?' · Page '+(pi+1)+' of '+np:''}</div></div>`}).join('')}
 addEventListener('beforeprint',buildPrint);
 const doPrint=v=>{$('dlg').close();PV=v;buildPrint();setTimeout(()=>{print();PV=null},80)};
 $('prt').onclick=()=>doPrint(null);$('prtall').onclick=()=>doPrint({oi:O.map((_,i)=>i),ai:A.map((_,i)=>i)});
@@ -424,7 +424,7 @@ REFS.forEach(r=>r.cells=r.cells.filter((c,i,a)=>a.findIndex(x=>x.o===c.o&&x.a===
 REFS.sort((a,b)=>b.cells.length-a.cells.length||a.t.localeCompare(b.t));REFS.forEach((r,i)=>refNo[r.u]=i+1);
 const AN=A.map((a,i)=>i).filter(i=>A[i].note);$('srcct').textContent=REFS.length;$('notect').textContent=NT.length+AN.length;
 const shortOrg=n=>n.replace(/^([A-Z])[a-z]+ (?=(?!spp\.)[a-z])/,'$1. ');
-const cellBtn=n=>n.drug!=null?`<span class="chipbtn" data-drug="${n.drug}">★ ${esc(A[n.drug].n)} (drug note)</span>`:`<span class="chipbtn" data-go="${oIx[n.o]}|${kIx[n.a]}">${esc(shortOrg(n.o))} × ${esc(A[kIx[n.a]].n)}</span>`;
+const cellBtn=n=>n.drug!=null?`<span class="chipbtn" data-drug="${n.drug}">${esc(A[n.drug].n)} (drug note)</span>`:`<span class="chipbtn" data-go="${oIx[n.o]}|${kIx[n.a]}">${esc(shortOrg(n.o))} × ${esc(A[kIx[n.a]].n)}</span>`;
 $('srclist').innerHTML=REFS.map((r,i)=>`<div class="ref" id="ref${i+1}"><span class="n">${i+1}</span><div class="b"><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)} ↗</a>
  <details><summary>Cited in ${r.cells.length} note${r.cells.length>1?'s':''}</summary><div>${r.cells.map(cellBtn).join('')}</div></details></div></div>`).join('');
 $('lablist').innerHTML=A.map((a,i)=>a.lab?`<div class="labrow"><span><b>${esc(a.n)}</b></span><span>${labA(a)}</span><span class="muted small">${a.lab.n} label${a.lab.n>1?'s':''} read · ${O.filter(o=>'IM'.includes(o.ev[i][0])).length} organism${O.filter(o=>'IM'.includes(o.ev[i][0])).length===1?'':'s'} named in Indications/Microbiology</span></div>`:`<div class="labrow"><span><b>${esc(a.n)}</b></span><span class="muted small">no label text found</span></div>`).join('');
@@ -433,7 +433,7 @@ function renderNotes(){const s=$('nq').value.trim().toLowerCase(),g=$('ng').valu
  NT.forEach(n=>{const o=O[oIx[n.o]];if(g&&o.g!==g)return;if(s&&!(n.o+' '+A[kIx[n.a]].n+' '+n.t).toLowerCase().includes(s))return;(by[n.o]=by[n.o]||[]).push(n)});
  const keys=O.map(o=>o.n).filter(k=>by[k]);
  const dn=g?[]:AN.filter(i=>!s||(A[i].n+' '+A[i].note).toLowerCase().includes(s));
- const dhtml=dn.length?`<details class="og"${s?' open':''}><summary>★ Recently approved drugs<span class="ct">${dn.length} note${dn.length>1?'s':''}</span></summary>`+dn.map(i=>`<div class="nrow"><span class="dr" data-drug="${i}" title="Show drug">${esc(A[i].n)}</span><span class="muted small">${A[i].yr||''}</span><span>${esc(A[i].note)}${A[i].src.map(x=>`<span class="sup" data-ref="${refNo[x[1]]}" title="${esc(x[0])}">[${refNo[x[1]]}]</span>`).join('')}</span></div>`).join('')+'</details>':'';
+ const dhtml=dn.length?`<details class="og"${s?' open':''}><summary>Recently approved drugs<span class="ct">${dn.length} note${dn.length>1?'s':''}</span></summary>`+dn.map(i=>`<div class="nrow"><span class="dr" data-drug="${i}" title="Show drug">${esc(A[i].n)}</span><span class="muted small">${A[i].yr||''}</span><span>${esc(A[i].note)}${A[i].src.map(x=>`<span class="sup" data-ref="${refNo[x[1]]}" title="${esc(x[0])}">[${refNo[x[1]]}]</span>`).join('')}</span></div>`).join('')+'</details>':'';
  $('nlist').innerHTML=(dn.length||keys.length)?dhtml+keys.map(k=>`<details class="og"${s||keys.length<=3?' open':''}><summary>${esc(k)}<span class="ct">${by[k].length} note${by[k].length>1?'s':''}</span></summary>`+
   by[k].map(n=>`<div class="nrow"><span class="dr" data-go="${oIx[n.o]}|${kIx[n.a]}" title="Show in grid">${esc(A[kIx[n.a]].n)}</span>${sw(O[oIx[n.o]].v[kIx[n.a]])}<span>${esc(n.t)}${n.src.map(x=>`<span class="sup" data-ref="${refNo[x[1]]}" title="${esc(x[0])}">[${refNo[x[1]]}]</span>`).join('')}</span></div>`).join('')+'</details>').join('')
   :'<p class="muted">No notes match.</p>'}
