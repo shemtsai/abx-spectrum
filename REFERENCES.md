@@ -12,7 +12,7 @@ Source families behind the ABX Spectrum table. For reference only; educational/d
 
 **Susceptibility testing standards.** CLSI and EUCAST standards inform intrinsic and expected resistance and breakpoint changes, such as the 2023 aminoglycoside revisions.
 
-**Guidance on resistant Gram-negative infections.** The 2026 IDSA guidance informs the resistance-phenotype rows (ESBL, carbapenem-resistant Enterobacterales by enzyme, difficult-to-treat *P. aeruginosa*, CRAB), *S. maltophilia*, and how AmpC-producing species are grouped by risk.
+**Guidance on resistant Gram-negative infections.** The 2026 IDSA guidance informs the resistance-phenotype rows (ESBL, carbapenem-resistant Enterobacterales by enzyme, difficult-to-treat *P. aeruginosa*, CRAB), *S. maltophilia*, and how AmpC-producing species are grouped: moderate risk (the HECK-Yes organisms rated here: *E. cloacae* complex, *C. freundii*, *K. aerogenes*) and low risk (*S. marcescens*, *M. morganii*, *Providencia*).
 
 **Syndrome and pathogen guidance.** CDC guidance (sexually transmitted infections, meningococcal and rickettsial disease, atypical respiratory pathogens, enteric infections), the AHA infective endocarditis statement, and the SIS/IDSA intra-abdominal infection guideline inform pathogen-specific ratings and notes on synergy, combination or limited-role use.
 
